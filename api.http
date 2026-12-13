@@ -1,0 +1,113 @@
+
+### Base URL
+@baseUrl = http://127.0.0.1:8000
+
+### 1. User Registration
+POST {{baseUrl}}/api/auth/register/
+Content-Type: application/json
+
+{
+    "username": "anoop12",
+    "email": "anoop@example.com",
+    "password": "Test@12345",
+    "first_name": "Anoop",
+    "last_name": "U.K"
+}
+
+### 2. User Login
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "anjana123",
+    "password": "Test@12345"
+}
+
+### 3. User Profile
+GET {{baseUrl}}/api/auth/profile/
+Authorization: Bearer  YOUR_TOKEN
+
+### 4. Get Pending Users
+GET {{baseUrl}}/api/auth/admin/users/pending/
+
+### 5. Approve User
+POST {{baseUrl}}/api/auth/admin/users/2/approve/
+Authorization: Bearer  YOUR_TOKEN
+### 6. Reject User
+POST {{baseUrl}}/api/auth/admin/users/3/reject/
+Authorization: Bearer YOUR_TOKEN
+### Admin Login
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "anjana",
+    "password": "03082004"
+}
+
+### Test Approved User Login
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "anjana123",
+    "password": "Test@12345"
+}
+
+### 7. Get All Flights
+GET {{baseUrl}}/api/flights/
+
+### Get Flight by ID
+GET http://127.0.0.1:8000/api/flights/1/
+
+### Search Flights
+GET http://127.0.0.1:8000/api/flights/search/?departure=Kochi&arrival=Delhi&date=2026-12-15
+
+### Search Flights with Available Seats
+GET http://127.0.0.1:8000/api/flights/search/?departure=Kochi&arrival=Delhi&date=2026-12-15&seats=2
+
+### Create Flight Booking
+POST http://127.0.0.1:8000/api/bookings/
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN
+{
+    "flight": 1,
+    "seats_booked": 2
+}
+
+### My Trips
+GET http://127.0.0.1:8000/api/bookings/my-trips/
+Authorization: Bearer YOUR_TOKEN
+
+### Get Booking by ID
+GET http://127.0.0.1:8000/api/bookings/1/
+Authorization: Bearer YOUR_TOKEN
+### Cancel Booking
+POST http://127.0.0.1:8000/api/bookings/1/cancel/
+Authorization: Bearer YOUR_TOKEN
+### Admin - Get All Flights
+GET http://127.0.0.1:8000/api/flights/admin/
+Authorization: Bearer  YOUR_TOKEN
+### Admin - Update Flight Status
+PUT {{baseUrl}}/api/flights/admin/1/status/
+Authorization: Bearer  YOUR_TOKEN
+
+{
+    "status": "Delayed"
+}
+### 
+PUT {{baseUrl}}/api/flights/admin/1/status/
+Authorization: Bearer  YOUR_TOKEN
+Content-Type: application/json
+
+{
+    "status": "Scheduled"
+}
+
+### Refresh Access Token
+POST {{baseUrl}}/api/auth/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh":  "YOUR_TOKEN"
+}
