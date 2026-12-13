@@ -17,18 +17,18 @@ class ProfileView(APIView):
 
     def get(self, request):
         user = request.user
-
         data = {
             "username": user.username,
             "email": user.email,
             "first_name": user.first_name,
-            "last_name": user.last_name
+            "last_name": user.last_name,
+            "approval_status": user.approval_status
         }
-
         return Response(data)
 
 class PendingUsersView(generics.ListAPIView):
     serializer_class = AdminUserSerializer
+    permission_classes = [IsAdminUser]
 
     def get_queryset(self):
         return User.objects.filter(approval_status='Pending')
@@ -79,8 +79,7 @@ class CustomLoginView(TokenObtainPairView):
 
         try:
             user = User.objects.get(username=username)
-            print("Username:", user.username)
-            print("Approval Status:", user.approval_status)
+            
         except User.DoesNotExist:
             return Response(
                 {"error": "Invalid username or password"},

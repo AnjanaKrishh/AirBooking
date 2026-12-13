@@ -25,14 +25,14 @@ Content-Type: application/json
 
 ### 3. User Profile
 GET {{baseUrl}}/api/auth/profile/
-Authorization: Bearer  YOUR_TOKEN
+Authorization: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTM5OTQ2LCJpYXQiOjE3OTcxMzk2NDYsImp0aSI6ImZiMDMyZGE0YTI4MTQwMzg4NzgyOTZjZTRjMzE0MjJjIiwidXNlcl9pZCI6IjIifQ.bqn7pq9rfWFOOrD0HUobACN11e8leTHVon3pVsZ64i4
 
 ### 4. Get Pending Users
 GET {{baseUrl}}/api/auth/admin/users/pending/
 
 ### 5. Approve User
 POST {{baseUrl}}/api/auth/admin/users/2/approve/
-Authorization: Bearer  YOUR_TOKEN
+Authorization: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTM5OTg5LCJpYXQiOjE3OTcxMzk2ODksImp0aSI6ImE0YjZkODZhNDNhYzQxMDE4YzRlMTUwMGZlMzMzZmVlIiwidXNlcl9pZCI6IjEifQ.w0LASkY_Pen0XWxSHOQGIN8ZaZK1K6hZ5lFBD4N-uTM
 ### 6. Reject User
 POST {{baseUrl}}/api/auth/admin/users/3/reject/
 Authorization: Bearer YOUR_TOKEN
@@ -69,7 +69,7 @@ GET http://127.0.0.1:8000/api/flights/search/?departure=Kochi&arrival=Delhi&date
 ### Create Flight Booking
 POST http://127.0.0.1:8000/api/bookings/
 Content-Type: application/json
-Authorization: Bearer YOUR_TOKEN
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTQxMDgyLCJpYXQiOjE3OTcxNDA3ODIsImp0aSI6ImI5MDg3NmQzNWQyNjQ5NmFhYmZlMzk3MDNiYjc5N2IxIiwidXNlcl9pZCI6IjIifQ.w7-r_QNQnMdot3X5pXSHRZvfPqEKSlpC6reyKvGO9F0
 {
     "flight": 1,
     "seats_booked": 2
@@ -111,3 +111,23 @@ Content-Type: application/json
 {
     "refresh":  "YOUR_TOKEN"
 }
+###
+GET {{baseUrl}}/api/auth/profile/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTM3MDgxLCJpYXQiOjE3OTcxMzY3ODEsImp0aSI6IjVlMzI5ZjJjMmI0YTQ2OGZhMDdkNzY1ZDM1ZTY3ZTBjIiwidXNlcl9pZCI6IjEifQ.BPr8YKKuUaKNDoVC0C8USnGYnQuouKTZTesU6NGjiIs
+
+###
+GET {{baseUrl}}/api/auth/admin/users/pending/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTM3MDgxLCJpYXQiOjE3OTcxMzY3ODEsImp0aSI6IjVlMzI5ZjJjMmI0YTQ2OGZhMDdkNzY1ZDM1ZTY3ZTBjIiwidXNlcl9pZCI6IjEifQ.BPr8YKKuUaKNDoVC0C8USnGYnQuouKTZTesU6NGjiIs
+
+### Test Admin Login
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "anjana",
+    "password": "a03082004"
+}
+
+### Test My Bookings
+GET http://127.0.0.1:8000/api/bookings/my-trips/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTQ3NzUwLCJpYXQiOjE3OTcxNDc0NTAsImp0aSI6ImZlNTE4MDU1YjZmMzRjNWJhMTM3MzI4MzdlOWZlYjIzIiwidXNlcl9pZCI6IjEifQ.MDRvvTUYybCxwAogd_klCkDRKTUuQxixe7vy5rXSehU
